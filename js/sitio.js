@@ -22,7 +22,7 @@ document.addEventListener('keydown', (e) => {
 // Videos: se descargan y reproducen solo cuando están a la vista.
 // Con "reducir movimiento" o "ahorro de datos" activos queda la imagen fija hasta que la persona pida el video.
 const videos = [...document.querySelectorAll('[data-video]')];
-const botonPausa = document.querySelector('.pausa');
+const botonesPausa = [...document.querySelectorAll('.pausa')]; // cualquiera detiene todos los videos
 const movil = matchMedia('(max-width: 700px)');
 const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 let detenido = menosMovimiento.matches || Boolean(navigator.connection?.saveData);
@@ -37,7 +37,7 @@ function actualizar() {
     if (!video.src) video.src = (movil.matches && video.dataset.movil) || video.dataset.ancho;
     video.play().catch(() => {}); // si el navegador lo impide, queda la imagen fija
   }
-  botonPausa.textContent = detenido ? 'Reproducir video' : 'Pausar video';
+  for (const boton of botonesPausa) boton.textContent = detenido ? 'Reproducir video' : 'Pausar video';
 }
 
 const observador = new IntersectionObserver((entradas) => {
@@ -49,8 +49,10 @@ const observador = new IntersectionObserver((entradas) => {
 }, { rootMargin: '150px' });
 
 videos.forEach((video) => observador.observe(video));
-botonPausa.hidden = false;
-botonPausa.addEventListener('click', () => { detenido = !detenido; actualizar(); });
+for (const boton of botonesPausa) {
+  boton.hidden = false;
+  boton.addEventListener('click', () => { detenido = !detenido; actualizar(); });
+}
 menosMovimiento.addEventListener('change', (e) => { detenido = e.matches; actualizar(); });
 
 // "Reportar una incidencia" deja elegida la opción de emergencia en el formulario

@@ -71,6 +71,8 @@ nav .boton { padding: 12px 20px; }
 /* multiply deja transparente el fondo blanco del video. La imagen de fondo se ve mientras el video carga. */
 video { display: block; width: 100%; object-fit: cover; mix-blend-mode: multiply; background: center / cover no-repeat; }
 .video-switch { aspect-ratio: 16 / 8.2; object-position: 50% 60%; background-image: url("../assets/img/switch.webp"); background-position: 50% 60%; }
+.video-web { aspect-ratio: 1.2; background-image: url("../assets/img/web.webp"); }
+.video-b2b { aspect-ratio: 2; background-image: url("../assets/img/b2b.webp"); }
 .video-camara { aspect-ratio: 1.15; background-image: url("../assets/img/camara.webp"); }
 
 /* Franjas */
@@ -86,10 +88,13 @@ video { display: block; width: 100%; object-fit: cover; mix-blend-mode: multiply
 .vigilancia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 0 48px; padding: clamp(32px, 5vw, 64px) var(--lado) 0; }
 .vigilancia p { margin-top: 20px; }
 
-.servicios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: clamp(24px, 4vw, 48px) var(--lado) var(--alto); }
+.servicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: clamp(24px, 4vw, 48px) var(--lado) clamp(32px, 4vw, 56px); }
 .servicios article { border-top: 2px solid; padding-top: 18px; }
 .servicios h3 { margin-bottom: 10px; }
 .servicios a { display: inline-block; padding: 10px 0; font-weight: 600; }
+
+.desarrollo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 48px; padding: 0 var(--lado) clamp(40px, 5vw, 72px); }
+.desarrollo p { margin-top: 20px; }
 
 /* Emergencias */
 .telefono { display: block; margin: 22px 0 30px; font-size: clamp(40px, 11.2vw, 210px); font-weight: 600; line-height: .95; letter-spacing: -.05em; word-spacing: .1em; text-decoration: none; white-space: nowrap; }
@@ -99,8 +104,7 @@ video { display: block; width: 100%; object-fit: cover; mix-blend-mode: multiply
 .reportar { display: inline-block; margin-top: 24px; padding: 10px 0; font-weight: 600; }
 
 /* Partner */
-.blanca h2 { max-width: 13em; margin-bottom: 20px; }
-.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
 .tres h3 { margin-bottom: 8px; }
 
 /* Contacto */
@@ -119,7 +123,6 @@ form .boton { justify-self: start; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px var(--lado); background: var(--tinta); color: #fff; font-size: 15px; }
 
 @media (max-width: 1000px) {
-  .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   form { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -134,12 +137,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 
 @media (max-width: 700px) {
-  .dos, .vigilancia, .tres { grid-template-columns: minmax(0, 1fr); }
+  .dos, .vigilancia, .desarrollo, .servicios, .tres { grid-template-columns: minmax(0, 1fr); }
   .video-switch { margin-top: 24px; aspect-ratio: 1.05; background-image: url("../assets/img/switch-movil.webp"); background-position: center; object-position: center; }
-}
-
-@media (max-width: 520px) {
-  .servicios { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
